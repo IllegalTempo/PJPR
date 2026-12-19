@@ -360,7 +360,7 @@ public partial class PlayerMain : MonoBehaviour
     }
     public bool IsSittingOnPilotSeat()
     {
-        return IsSitting() && seat != null && seat is PilotSeat;
+        return IsSitting() && seat is PilotSeat;
     }
     private bool IsDropPlacementBlocker(Collider collider)
     {

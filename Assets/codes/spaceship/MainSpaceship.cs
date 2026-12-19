@@ -38,6 +38,9 @@ public class MainSpaceship : MonoBehaviour
     public Slot[] controllerSlot;
     private readonly Dictionary<ModuleController, Slot> controllerSlotAssignments = new Dictionary<ModuleController, Slot>();
     private readonly HashSet<Slot> reservedControllerSlots = new HashSet<Slot>();
+
+    [SerializeField]
+    private float speed = 3f;
     public int WaterLevel
     {
         set
@@ -138,13 +141,16 @@ public class MainSpaceship : MonoBehaviour
 
     public void ServerMoveMainSpaceship(Vector2 input)
     {
-        Vector3 moveDirection = getSpaceshipFacing() * input;
+        Debug.Log("move: " + input);
+        Vector3 facing = getSpaceshipFacing();
+        Vector3 sideways = Vector3.Cross(transform.up, facing);
+        Vector3 moveDirection = (facing * input.y + sideways * input.x) * -speed;
         rb.AddForce(moveDirection, ForceMode.VelocityChange);
 
     }
     private Vector3 getSpaceshipFacing()
     {
-        return transform.forward;
+        return transform.right;
     }
     private void SendRigidbodyStateIfServer()
     {
